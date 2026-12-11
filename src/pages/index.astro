@@ -1,5 +1,6 @@
 ---
 import SEO from '../components/SEO.astro';
+import Compartilhar from '../components/Compartilhar.astro';
 import t from '../data/editorial/home.json';
 import g from '../data/editorial/geral.json';
 import luiz from '../data/editorial/luiz.json';
@@ -33,6 +34,7 @@ import { ultimasLeituras as leituras } from '../data/livros';
           <h1>{t.heroTitulo1}<br /><em>{t.heroTitulo2}</em></h1>
           <p class="hero-descricao">{t.heroDescricao}</p>
           <a href="/estante" class="botao">{t.heroBotao} <span aria-hidden="true">↗</span></a>
+          <div style="margin-top:16px"><Compartilhar texto="Compartilhar o site" titulo={g.tituloSite} descricao={t.descricaoMeta} image="/compartilhar/site.png" card={{tipo:'site',titulo:g.tituloSite,autor:'Ensaios literários',subtitulo:'Livros, opiniões e leituras a dois'}} /></div>
         </div>
         <div class="hero-arte" aria-label={g.ariaIlustracaoLogo} role="img">
           <img class="livro-hero" src="/imagens/logo-dois-pontos-de-vista.png" alt={g.altIlustracaoLogo} width="885" height="508" />

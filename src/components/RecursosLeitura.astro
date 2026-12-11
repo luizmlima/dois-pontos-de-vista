@@ -1,0 +1,117 @@
+---
+import t from '../data/editorial/opiniao.json';
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  spoilers: boolean;
+  chave: string;
+}
+const { headings, spoilers, chave } = Astro.props;
+const secoes = headings.filter(h => h.depth === 2 || h.depth === 3);
+---
+<div class="recursos-leitura" data-leitura data-chave={chave}>
+  <div class="progresso-leitura" role="progressbar" aria-label={t.progresso} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+    <div class="progresso-preenchimento"></div>
+  </div>
+  {spoilers && <aside class="aviso-spoilers"><strong>Aviso de spoilers.</strong> {t.avisoSpoilers}</aside>}
+  {secoes.length > 0 && <nav class="indice-leitura" aria-label={t.indice}>
+    <p class="indice-titulo">{t.indice}</p>
+    <ol>
+      {secoes.map(h => <li class:list={{subsecao:h.depth===3}}><a href={`#${h.slug}`}>{h.text.trim()}</a></li>)}
+    </ol>
+  </nav>}
+  <div class="retomar-leitura" hidden>
+    <button type="button" data-retomar>{t.retomar} <span data-percentual></span></button>
+    <button type="button" data-recomecar>{t.recomecar}</button>
+  </div>
+</div>
+<style>
+  .recursos-leitura{margin:0 0 32px;font:500 14px/1.6 'DM Sans',sans-serif;color:#514941}
+  .recursos-leitura [hidden]{display:none!important}
+  .progresso-leitura{position:fixed;top:0;left:0;right:0;height:4px;background:#ded4c6;z-index:90;pointer-events:none}
+  .progresso-preenchimento{width:100%;height:100%;background:#884C55;transform:scaleX(0);transform-origin:left center}
+  .aviso-spoilers{padding:12px 15px;border-left:3px solid #884C55;background:#ede4d7;margin-bottom:20px;font-size:13px}
+  .aviso-spoilers strong{color:#884C55}
+  .indice-leitura{display:block;border-block:1px solid #ded4c6;padding:14px 0}
+  .indice-titulo{margin:0 0 7px;color:#776f67;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:700}
+  .indice-leitura ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px}
+  .indice-leitura a{display:inline-flex;align-items:center;min-height:44px;color:#884C55;text-decoration:underline;text-underline-offset:4px;line-height:1.4}
+  .indice-leitura .subsecao a{font-weight:400}
+  .retomar-leitura{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:16px}
+  .retomar-leitura button{font:600 13px/1.4 'DM Sans',sans-serif;min-height:44px;cursor:pointer;border:1px solid #884C55;border-radius:5px;padding:8px 13px;color:#884C55;background:transparent}
+  .retomar-leitura [data-retomar]{background:#884C55;color:#fffaf3}
+  @media(max-width:610px){.recursos-leitura{margin-bottom:26px}.indice-leitura ol{flex-direction:column;gap:0}.indice-leitura .subsecao{padding-left:14px}.indice-leitura a{display:flex}.retomar-leitura button{max-width:100%}}
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-leitura]');
+  const texto = document.getElementById('texto-ensaio');
+  if (root && texto) {
+    const barra = root.querySelector<HTMLElement>('.progresso-leitura')!;
+    const preenchimento = root.querySelector<HTMLElement>('.progresso-preenchimento')!;
+    const retomar = root.querySelector<HTMLElement>('.retomar-leitura')!;
+    const percentual = root.querySelector<HTMLElement>('[data-percentual]')!;
+    const chave = `dpv:leitura:v1:${root.dataset.chave}`;
+    const ler = () => {
+      try { const n = Number(localStorage.getItem(chave)); return Number.isFinite(n) && n > 0 && n < 1 ? n : 0; }
+      catch { return 0; }
+    };
+    const gravar = (valor: number) => {
+      try { if (valor >= 1 || valor <= 0) localStorage.removeItem(chave); else localStorage.setItem(chave, String(valor)); }
+      catch { /* Navegador pode bloquear armazenamento; a leitura continua normalmente. */ }
+    };
+    let salvo = ler();
+    if (salvo > .01 && !location.hash) {
+      percentual.textContent = `(${Math.round(salvo * 100)}%)`;
+      retomar.hidden = false;
+    }
+    barra.hidden = false;
+    let quadro = 0;
+    let ultimo = -1;
+    let avancou = false;
+    let ultimoSalvo = -1;
+    let interagiu = false;
+    const limites = () => {
+      const r = texto.getBoundingClientRect();
+      const inicio = scrollY + r.top - 20;
+      const fim = Math.max(inicio + 1, scrollY + r.bottom - innerHeight + 20);
+      return { inicio, fim };
+    };
+    const atualizar = () => {
+      quadro = 0;
+      const { inicio, fim } = limites();
+      const valor = Math.max(0, Math.min(1, (scrollY - inicio) / (fim - inicio)));
+      preenchimento.style.transform = `scaleX(${valor})`;
+      const pct = Math.round(valor * 100);
+      if (pct !== ultimo) { barra.setAttribute('aria-valuenow', String(pct)); ultimo = pct; }
+      if (interagiu && valor > .01) {
+        avancou = true;
+        if (pct !== ultimoSalvo || valor === 1) { gravar(valor); ultimoSalvo = pct; }
+      }
+      else if (interagiu && avancou && valor === 0) gravar(0);
+    };
+    const agendar = () => { if (!quadro) quadro = requestAnimationFrame(atualizar); };
+    const interacao = () => { interagiu = true; };
+    addEventListener('wheel', interacao, { passive:true });
+    addEventListener('touchstart', interacao, { passive:true });
+    addEventListener('pointerdown', interacao, { passive:true });
+    addEventListener('keydown', interacao);
+    addEventListener('scroll', agendar, { passive:true });
+    addEventListener('resize', agendar);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(agendar).observe(texto);
+    document.fonts?.ready.then(agendar);
+    root.querySelector('[data-retomar]')?.addEventListener('click', () => {
+      retomar.hidden = true;
+      interagiu = true;
+      const { inicio, fim } = limites();
+      scrollTo({ top: inicio + (fim - inicio) * salvo, behavior:'instant' });
+      agendar();
+    });
+    root.querySelector('[data-recomecar]')?.addEventListener('click', () => {
+      salvo = 0; avancou = false; interagiu = true;
+      gravar(0); retomar.hidden = true;
+      scrollTo({ top: limites().inicio, behavior:'instant' }); agendar();
+    });
+    root.querySelector('.indice-leitura')?.addEventListener('click', interacao);
+    addEventListener('pagehide', () => { if (interagiu) atualizar(); });
+    agendar();
+  }
+</script>

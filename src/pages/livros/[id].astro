@@ -7,10 +7,10 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Encerramento from '../../components/Encerramento.astro';
 import Compartilhar from '../../components/Compartilhar.astro';
-import { livros, sinopses, opinioes } from '../../data/livros';
+import { catalogo, sinopses, opinioes } from '../../data/livros';
 
 export function getStaticPaths() {
-  return livros.map((livro) => ({ params: { id: livro.id }, props: { livro } }));
+  return catalogo.map((livro) => ({ params: { id: livro.id }, props: { livro } }));
 }
 
 const { livro } = Astro.props;
@@ -18,6 +18,8 @@ const dupla = livro.leitores.includes('ele') && livro.leitores.includes('ela');
 const formatoNota = (n: number | null) => n === null ? t.semNota : n.toFixed(1).replace('.', ',') + ' / 5';
 
 const opinioesDoLivro = opinioes.filter(o => o.livroId === livro.id);
+const temOpiniao = opinioesDoLivro.length > 0;
+const descricao = temOpiniao ? `Opiniões e avaliações sobre ${livro.titulo}, de ${livro.autor}, no ${g.tituloSite}.` : sinopses[livro.id];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -26,9 +28,9 @@ const opinioesDoLivro = opinioes.filter(o => o.livroId === livro.id);
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content={`Opiniões e avaliações sobre ${livro.titulo}, de ${livro.autor}, no ${g.tituloSite}.`} />
+  <meta name="description" content={descricao} />
   <title>{livro.titulo} — {g.tituloSite}</title>
-  <SEO title={`${livro.titulo} — ${g.tituloSite}`} description={`Opiniões e avaliações de ${livro.titulo}, por ${livro.autor}.`} image={`/compartilhar/livros/${livro.id}.png`} type="article" />
+  <SEO title={`${livro.titulo} — ${g.tituloSite}`} description={descricao} image={`/compartilhar/livros/${livro.id}.png`} type={temOpiniao ? "article" : "website"} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -36,22 +38,22 @@ const opinioesDoLivro = opinioes.filter(o => o.livroId === livro.id);
 <body>
 <Header />
 <main id="conteudo-principal" class="container">
-  <div class="voltar navega-voltar"><a data-voltar-origem href="/estante">← {t.voltarEstante}</a><a href="/leituras-a-dois">{t.linkDuplas} ↗</a></div>
+  <div class="voltar navega-voltar"><a data-voltar-origem href={temOpiniao ? "/estante" : "/proximas-leituras"}>← {temOpiniao ? t.voltarEstante : t.voltarFuturas ?? "Voltar às Próximas Leituras"}</a><a href="/leituras-a-dois">{t.linkDuplas} ↗</a></div>
   <section class="cabeca-livro">
     <div class="capa" style={`--cor:${livro.cor}`} role="img" aria-label={`Capa ilustrativa de ${livro.titulo}`}>{livro.capa && <img class="capa-imagem" src={livro.capa} alt="" loading="lazy" onerror="this.remove()" onload="if(this.naturalWidth < 50) this.remove()" />}<span>{g.rotuloCapa}</span><strong>{livro.titulo}</strong><small>{livro.autor}</small></div>
     <div class="dados"><p class="rotulo">{livro.genero} · {livro.ano}</p><h1>{livro.titulo}</h1><p class="autor-livro">{livro.autor}</p>
-      <span class:list={['selo', dupla ? 'dupla' : 'solo']}>{dupla ? `● ● ${t.leituraDois}` : livro.leitores.includes('ele') ? `● ${t.leituraEle}` : `● ${t.leituraEla}`}</span>
+      <span class:list={['selo', dupla ? 'dupla' : 'solo']}>{!temOpiniao ? `● ${t.leituraPlanejada ?? 'Leitura planejada'}` : dupla ? `● ● ${t.leituraDois}` : livro.leitores.includes('ele') ? `● ${t.leituraEle}` : `● ${t.leituraEla}`}</span>
       <p class="sinopse">{sinopses[livro.id]}</p>
-      <div class="notas">{livro.notaEle !== null && <div><span class="ponto verde">●</span><span>{t.notaEle}</span><strong>{formatoNota(livro.notaEle)}</strong></div>}{livro.notaEla !== null && <div><span class="ponto vinho">●</span><span>{t.notaEla}</span><strong>{formatoNota(livro.notaEla)}</strong></div>}</div>
-      <div class="acao-compartilhar"><Compartilhar texto="Compartilhar livro" titulo={`${livro.titulo} — ${g.tituloSite}`} descricao={`Leia as opiniões sobre ${livro.titulo}.`} /></div>
+      {(livro.notaEle !== null || livro.notaEla !== null) && <div class="notas">{livro.notaEle !== null && <div><span class="ponto verde">●</span><span>{t.notaEle}</span><strong>{formatoNota(livro.notaEle)}</strong></div>}{livro.notaEla !== null && <div><span class="ponto vinho">●</span><span>{t.notaEla}</span><strong>{formatoNota(livro.notaEla)}</strong></div>}</div>}
+      <div class="acao-compartilhar"><Compartilhar texto="Compartilhar livro" titulo={`${livro.titulo} — ${g.tituloSite}`} descricao={temOpiniao ? `Leia as opiniões sobre ${livro.titulo}.` : descricao} image={`/compartilhar/livros/${livro.id}.png`} card={{tipo:'livro',titulo:livro.titulo,autor:livro.autor,subtitulo:'',capa:livro.capa,notaEle:livro.notaEle,notaEla:livro.notaEla}} /></div>
     </div>
   </section>
   <section class="opiniao-secao" aria-label="Opiniões sobre o livro">
-    <div class="secao-intro"><p class="rotulo">{t.rotuloOlhares}</p><h2>{dupla ? t.tituloDois : t.tituloIndividual}</h2><p>{t.descricaoOlhares}</p></div>
+    <div class="secao-intro"><p class="rotulo">{t.rotuloOlhares}</p><h2>{!temOpiniao ? t.tituloSemOpiniao ?? "Ainda não publicamos uma opinião." : dupla ? t.tituloDois : t.tituloIndividual}</h2><p>{temOpiniao ? t.descricaoOlhares : t.descricaoSemOpiniao ?? "Quando concluirmos esta leitura, nossa opinião estará disponível aqui."}</p></div>
     <div class="lista-opinioes">
       {opinioesDoLivro.map(opiniao => (
         <article class={`opiniao ${opiniao.pessoa}`}>
-          <div class="assinatura"><span class="avatar" aria-hidden="true">●</span><div><span class="identificador">{opiniao.pessoa === 'ele' ? t.rotuloEle : t.rotuloEla}</span><p>{opiniao.data}</p></div><strong class="nota">{formatoNota(opiniao.pessoa === 'ele' ? livro.notaEle : livro.notaEla)}</strong></div>
+          <div class="assinatura"><span class="avatar" aria-hidden="true">●</span><div><span class="identificador">{opiniao.pessoa === 'ele' ? t.rotuloEle : t.rotuloEla}</span><p>{!opiniao.temDataLeitura && "Publicado em "}{opiniao.data}</p></div><strong class="nota">{formatoNota(opiniao.pessoa === 'ele' ? livro.notaEle : livro.notaEla)}</strong></div>
           <h3>{opiniao.titulo}</h3><p>{opiniao.resumo}</p>
           <a class="abrir-opiniao" data-preservar-origem href={`/livros/${livro.id}/${opiniao.pessoa}`}>{t.lerOpiniao} <span aria-hidden="true">↗</span></a>
         </article>

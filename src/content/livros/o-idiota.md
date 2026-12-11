@@ -3,9 +3,7 @@ titulo: O Idiota
 autor: Fiódor Dostoiévski
 genero: Romance psicológico
 ano: 1869
-sinopse: Depois de passar um período em tratamento na Suíça, o príncipe Míchkin retorna à Rússia com uma sinceridade e uma bondade que parecem
-  deslocadas no ambiente social que encontra. Seu contato com pessoas movidas por interesses, paixões e aparências coloca à prova sua maneira
-  de enxergar o mundo.
+sinopse: "Após um período de tratamento na Suíça, o príncipe Míchkin retorna à Rússia e entra em contato com um ambiente social dominado por disputas, interesses e paixões. Sua sinceridade e bondade parecem deslocadas nesse mundo, colocando à prova os valores de todos ao redor."
 cor: '#53675A'
 iniciais: I
 capa: "/imagens/livros/o-idiota.jpg"

@@ -66,7 +66,7 @@ const outro = pessoas.find(p=>p.slug!==perfil.slug)!;
   <div class="futuras-topo"><div><p class="rotulo">{t.futurasRotulo}</p><h2>{t.futurasTitulo}</h2><p>{t.futurasDescricao}</p></div>
     <a class="link-futuras" href={`/proximas-leituras?leitor=${perfil.pessoa}`}>{t.futurasVerTodas} ↗</a>
   </div>
-  {meusFuturos.length ? <div class="futuras-grade">{meusFuturos.map(l=><article class="futuro-livro"><span class="marca-futuro">✦</span><h3>{l.titulo}</h3><p>{l.autor}</p>{l.leitores.length > 0 && <a href={`/livros/${l.id}`}>{g.ariaVerLivro} {l.titulo} ↗</a>}</article>)}</div> : <p class="aviso">{t.futurasVazio}</p>}
+  {meusFuturos.length ? <div class="futuras-grade">{meusFuturos.map(l=><article class="futuro-livro"><span class="marca-futuro">✦</span><h3>{l.titulo}</h3><p>{l.autor}</p><a href={`/livros/${l.id}?origem=proximas-leituras`}>{g.ariaVerLivro} {l.titulo} ↗</a></article>)}</div> : <p class="aviso">{t.futurasVazio}</p>}
 </div></section>
 <section class="outro"><div class="container outro-conteudo"><p class="rotulo">{t.rotuloOutro}</p><h2>{t.tituloOutro1} <em>{t.tituloOutro2}</em></h2><p>{t.descricaoOutroAntes} {outro.nome}.</p><a href={`/autores/${outro.slug}`}><img src={outro.foto} alt="" width="52" height="52"/>{t.linkOutro} {outro.nome} ↗</a></div></section>
 </main><Footer />

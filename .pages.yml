@@ -132,7 +132,7 @@ content:
   - name: dataLeitura
     label: Data de conclusão da leitura
     type: date
-    required: true
+    required: false
     options:
       format: yyyy-MM-dd
   - name: dataPublicacao
@@ -145,6 +145,10 @@ content:
     label: Resumo da opinião
     type: text
     required: true
+  - name: spoilers
+    label: Contém spoilers
+    type: boolean
+    default: false
   - name: publicado
     label: Publicar opinião no site
     type: boolean
@@ -256,6 +260,10 @@ content:
       label: verLivro
       type: string
       required: true
+    - name: verLivroPlanejado
+      label: Botão — ver livro sem opinião
+      type: string
+      required: false
     - name: aindaNaoLido
       label: aindaNaoLido
       type: string
@@ -1216,6 +1224,22 @@ content:
       label: Título — individual
       type: string
       required: true
+    - name: leituraPlanejada
+      label: Categoria — leitura planejada
+      type: string
+      required: false
+    - name: tituloSemOpiniao
+      label: Título — sem opinião publicada
+      type: string
+      required: false
+    - name: descricaoSemOpiniao
+      label: Descrição — sem opinião publicada
+      type: text
+      required: false
+    - name: voltarFuturas
+      label: Voltar às próximas leituras
+      type: string
+      required: false
     - name: descricaoOlhares
       label: Descricao olhares
       type: text
@@ -1314,5 +1338,37 @@ content:
       required: true
     - name: encSecao
       label: Encerramento — secao
+      type: string
+      required: true
+    - name: labelPublicacao
+      label: Rótulo de publicação
+      type: string
+      required: true
+    - name: labelTempoLeitura
+      label: Rótulo do tempo de leitura
+      type: string
+      required: true
+    - name: tempoLeitura
+      label: Unidade do tempo de leitura
+      type: string
+      required: true
+    - name: indice
+      label: Título do índice
+      type: string
+      required: true
+    - name: avisoSpoilers
+      label: Aviso de spoilers
+      type: string
+      required: true
+    - name: retomar
+      label: Botão retomar leitura
+      type: string
+      required: true
+    - name: recomecar
+      label: Botão ler desde o início
+      type: string
+      required: true
+    - name: progresso
+      label: Rótulo do progresso de leitura
       type: string
       required: true

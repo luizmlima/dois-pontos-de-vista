@@ -236,7 +236,10 @@ main :is(.cartao,.card-livro,.perfil,.opiniao){min-width:0}
 
 /* Capa real: quando informada no Markdown, substitui a capa ilustrativa. */
 main .capa{position:relative;overflow:hidden}
-main .capa-imagem{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#f8f3eb;z-index:4;display:block}
+main .capa:has(> .capa-imagem){background:#f5f0e8;isolation:isolate}
+main .capa:has(> .capa-imagem)::before,main .capa:has(> .capa-imagem)::after{display:none}
+main .capa:has(> .capa-imagem)>:not(.capa-imagem){visibility:hidden}
+main .capa > .capa-imagem{position:absolute;inset:12% 10%;width:80%;height:76%;object-fit:contain;object-position:center;background:transparent;z-index:4;display:block;filter:drop-shadow(0 5px 5px #30282026)}
 
 
 /* Refinamento estético 2026-11 — mobile-first e sem redesenho.

@@ -1,45 +1,102 @@
 ---
-interface Props { texto?: string; titulo: string; descricao?: string; }
-const { texto='Compartilhar', titulo, descricao='' } = Astro.props;
+import type { Args } from '../lib/layout-cartoes-sociais';
+interface Props {
+  texto?: string;
+  titulo: string;
+  descricao?: string;
+  image?: string;
+  card?: Args;
+}
+const {texto='Compartilhar', titulo, descricao='', card} = Astro.props;
 const site = Astro.site ?? new URL('https://dois-pontos-de-vista.pages.dev');
 const url = new URL(Astro.url.pathname, site).href;
 ---
-<div class="compartilhar-wrap">
-  <button class="compartilhar-btn" type="button" data-compartilhar data-url={url} data-titulo={titulo} data-descricao={descricao} aria-label={texto}>
+<div class="compartilhar-wrap" data-share-root data-url={url} data-titulo={titulo} data-descricao={descricao} data-card-dados={card?JSON.stringify(card):undefined}>
+  <button class="compartilhar-btn" type="button" data-compartilhar>
     <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.8 15.3 6.5M8.7 13.3l6.6 4.2"/></svg>
     <span>{texto}</span>
   </button>
+  {card && <div class="cards-instagram" aria-label="Cards para Instagram">
+    <button type="button" data-card="feed">Card para feed</button>
+    <button type="button" data-card="story">Card para stories</button>
+  </div>}
   <span class="compartilhar-msg" role="status" aria-live="polite"></span>
 </div>
 <style>
-  .compartilhar-wrap{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .compartilhar-wrap{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:100%}
   .compartilhar-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;min-height:44px;background:transparent;border:1px solid #bfa8a1;border-radius:6px;font:700 12px 'DM Sans',sans-serif;color:#884C55;cursor:pointer;transition:background .2s ease}
-  .compartilhar-btn:hover{background:#efe2db}.compartilhar-btn:focus-visible{outline:2px solid #884C55;outline-offset:3px}
-  .compartilhar-msg{font:500 12px 'DM Sans',sans-serif;color:#53675A}
+  .compartilhar-btn:hover{background:#efe2db}
+  .cards-instagram{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center}
+  .cards-instagram button{display:inline-flex;min-height:44px;align-items:center;color:#884C55;font:600 12px/1.4 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+  .cards-instagram button:disabled{opacity:.55;cursor:wait}
+  .compartilhar-msg{font:500 12px/1.5 'DM Sans',sans-serif;color:#53675A}
+  .compartilhar-msg:empty{display:none}
+  .compartilhar-btn:focus-visible,.cards-instagram button:focus-visible{outline:2px solid #884C55;outline-offset:3px}
 </style>
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-compartilhar]').forEach((botao)=>{
-    botao.addEventListener('click', async ()=>{
-      const url=botao.dataset.url||location.href;
-      const title=botao.dataset.titulo||document.title;
-      const text=botao.dataset.descricao||'';
-      const mensagem=botao.parentElement?.querySelector<HTMLElement>('.compartilhar-msg');
-      try {
-        if(navigator.share){
-          await navigator.share({title,text,url});
-          if(mensagem) mensagem.textContent='';
-          return;
-        }
-        if(navigator.clipboard?.writeText){
-          await navigator.clipboard.writeText(url);
-          if(mensagem) mensagem.textContent='Link copiado!';
-          return;
-        }
-        window.prompt('Copie o endereço para compartilhar:',url);
-      } catch (e) {
-        if (e instanceof DOMException && e.name === 'AbortError') return;
-        window.prompt('Copie o endereço para compartilhar:',url);
+  document.querySelectorAll<HTMLElement>('[data-share-root]').forEach(root => {
+    const url = root.dataset.url || location.href;
+    const title = root.dataset.titulo || document.title;
+    const status = root.querySelector<HTMLElement>('.compartilhar-msg');
+    const say = (message:string) => { if(status) status.textContent=message; };
+    const aborted = (e:unknown) => e instanceof Error && e.name==='AbortError';
+    async function copyLink(){
+      try { await navigator.clipboard.writeText(url); say('Link copiado!'); }
+      catch { window.prompt('Copie o link:',url); }
+    }
+    root.querySelector('[data-compartilhar]')?.addEventListener('click',async()=>{
+      say('');
+      if(navigator.share){
+        try { await navigator.share({title,url}); return; }
+        catch(e){if(aborted(e))return;}
       }
+      await copyLink();
     });
+    const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-card]'));
+    const defaults=new Map(buttons.map(b=>[b,b.textContent||'Card']));
+    let ready:{button:HTMLButtonElement;file:File}|undefined;
+    let busy=false;
+    const reset=()=>{ready=undefined;for(const b of buttons)b.textContent=defaults.get(b)||'Card';};
+    const download=(file:File)=>{
+      const objectUrl=URL.createObjectURL(file);
+      const link=document.createElement('a');link.href=objectUrl;link.download=file.name;
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(objectUrl),30000);
+      say('Card preparado para salvar. Para Stories, adicione o adesivo de link do Instagram.');
+    };
+    const canShareFile=(file:File)=>{
+      try{return !!navigator.share && !!navigator.canShare?.({files:[file]});}catch{return false;}
+    };
+    async function shareFile(file:File){
+      try{await navigator.share({files:[file]});say('');}
+      catch(e){if(!aborted(e))download(file);}
+    }
+    for(const button of buttons){
+      button.addEventListener('click',async()=>{
+        if(busy)return;
+        say('');
+        // A segunda interação garante ativação do usuário em navegadores móveis que
+        // a perdem durante a geração assíncrona. Não há modal nem upload.
+        if(ready?.button===button){
+          const file=ready.file;reset();busy=true;
+          try{if(canShareFile(file))await shareFile(file);else download(file);}
+          finally{busy=false;}
+          return;
+        }
+        reset();busy=true;buttons.forEach(b=>b.disabled=true);
+        button.textContent='Preparando card…';
+        try{
+          const format=button.dataset.card==='story'?'story':'feed';
+          const slug=new URL(url).pathname.split('/').filter(Boolean).join('-')||'dois-pontos-de-vista';
+          const {gerarInstagram}=await import('../scripts/cartoes-instagram');
+          const file=await gerarInstagram(JSON.parse(root.dataset.cardDados||'{}'),format,`${slug}-${format}.png`);
+          if(!canShareFile(file)){download(file);reset();}
+          else if(navigator.userActivation?.isActive){reset();await shareFile(file);}
+          else{ready={button,file};button.textContent='Compartilhar imagem pronta';say('Toque novamente para abrir o compartilhamento do celular.');}
+        }catch(e){reset();say('Não foi possível gerar o card. Tente novamente.');}
+        finally{busy=false;buttons.forEach(b=>b.disabled=false);}
+      });
+    }
+
   });
 </script>

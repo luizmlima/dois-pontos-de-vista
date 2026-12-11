@@ -3,11 +3,10 @@ titulo: Fahrenheit 451
 autor: Ray Bradbury
 genero: Ficção científica distópica
 ano: 1953
-sinopse: Em uma sociedade na qual os livros são proibidos, bombeiros têm a função de encontrá-los e queimá-los. Guy Montag começa a questionar
-  seu trabalho e o mundo em que vive, abrindo espaço para reflexões sobre censura, informação e liberdade.
+sinopse: "Em um futuro no qual possuir livros é proibido, os bombeiros não apagam incêndios: provocam-nos para destruir obras escritas. Guy Montag trabalha nessa função até começar a questionar a sociedade em que vive. Ray Bradbury constrói uma distopia sobre censura, conformismo e liberdade de pensamento."
 cor: '#53675A'
 iniciais: F4
-capa: "/imagens/livros/fahrenheit-451.jpg"
+capa: "/imagens/livros/fahrenheit-451-capa.webp"
 planejadoEle: true
 planejadoEla: false
 publicado: true

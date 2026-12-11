@@ -9,6 +9,7 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import Encerramento from '../../../components/Encerramento.astro';
 import Compartilhar from '../../../components/Compartilhar.astro';
+import RecursosLeitura from '../../../components/RecursosLeitura.astro';
 import { livros, opinioes } from '../../../data/livros';
 import { render } from 'astro:content';
 
@@ -19,7 +20,9 @@ export function getStaticPaths() {
   }));
 }
 const { opiniao, livro } = Astro.props;
-const { Content } = await render(opiniao.entry);
+const { Content, headings } = await render(opiniao.entry);
+const palavras = (opiniao.entry.body ?? '').match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+const minutos = Math.max(1, Math.ceil(palavras / 200));
 const nota = opiniao.pessoa === 'ele' ? livro.notaEle : livro.notaEla;
 const notaFormatada = nota === null ? t.semNota : nota.toFixed(1).replace('.', ',') + ' / 5';
 const outraPessoa = opiniao.pessoa === 'ele' ? 'ela' : 'ele';
@@ -34,7 +37,7 @@ const outraOpiniao = opinioes.find(o => o.livroId === livro.id && o.pessoa === o
     <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={`${opiniao.titulo}: opinião sobre ${livro.titulo} no ${g.tituloSite}.`} />
   <title>{opiniao.titulo} — {livro.titulo} | {g.tituloSite}</title>
-  <SEO title={`${opiniao.titulo} — ${livro.titulo} | ${g.tituloSite}`} description={`${opiniao.resumo} — ${opiniao.pessoa === 'ele' ? 'Luiz Anselmo' : 'Heloísa Marques'} avaliou com ${opiniao.nota === null ? 'sem nota' : opiniao.nota.toFixed(1).replace('.',',')+'/5'}.`} image={`/compartilhar/opinioes/${livro.id}/${opiniao.pessoa}.png`} type="article" />
+  <SEO title={`“${opiniao.titulo}” — ${livro.titulo} | ${g.tituloSite}`} description={`${opiniao.resumo} — ${opiniao.pessoa === 'ele' ? 'Luiz Anselmo' : 'Heloísa Marques'} avaliou com ${opiniao.nota === null ? 'sem nota' : opiniao.nota.toFixed(1).replace('.',',')+'/5'}.`} image={`/compartilhar/opinioes/${livro.id}/${opiniao.pessoa}.png`} type="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -44,11 +47,13 @@ const outraOpiniao = opinioes.find(o => o.livroId === livro.id && o.pessoa === o
   <main id="conteudo-principal" class="container">
     <div class="voltar"><a data-preservar-origem href={`/livros/${livro.id}`}>← {t.voltarLivro} {livro.titulo}</a></div>
     <article class="artigo">
-      <p class="rotulo">{opiniao.pessoa === 'ele' ? t.rotuloEle : t.rotuloEla}</p><p class="assinatura">{t.por} <a href={opiniao.pessoa === 'ele' ? '/autores/luiz-anselmo' : '/autores/heloisa-marques'}>{opiniao.pessoa === 'ele' ? luiz.nome : heloisa.nome}</a></p>
+      <p class="rotulo">{opiniao.pessoa === 'ele' ? t.rotuloEle : t.rotuloEla}</p>
       <h1>{opiniao.titulo}</h1>
-      <div class="detalhes"><span><b>{t.labelLivro}</b> · <a href={`/livros/${livro.id}`}>{livro.titulo}</a></span><span><b>{t.labelLeitura}</b> · {opiniao.data}</span><span><b>{t.labelAvaliacao}</b> · {notaFormatada}</span></div>
-      <div class="acao-compartilhar"><Compartilhar texto="Compartilhar esta opinião" titulo={`${opiniao.titulo} — ${livro.titulo}`} descricao={`${opiniao.pessoa === 'ele' ? 'Luiz' : 'Heloísa'} avaliou ${livro.titulo} com ${nota === null ? 'sem nota' : nota.toFixed(1).replace('.', ',')+'/5'}.`} /></div>
-      <div class="texto"><Content /></div>
+      <p class="assinatura">{t.por} <a href={opiniao.pessoa === 'ele' ? '/autores/luiz-anselmo' : '/autores/heloisa-marques'}>{opiniao.pessoa === 'ele' ? luiz.nome : heloisa.nome}</a></p>
+      <div class="detalhes"><span><b>{t.labelLivro}</b> · <a href={`/livros/${livro.id}`}>{livro.titulo}</a></span><span><b>{opiniao.temDataLeitura ? t.labelLeitura : t.labelPublicacao}</b> · {opiniao.data}</span>{opiniao.temDataLeitura && <span><b>{t.labelPublicacao}</b> · {new Date(`${opiniao.dataPublicacao}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })}</span>}<span><b>{t.labelAvaliacao}</b> · {notaFormatada}</span><span class="tempo-leitura"><b>{t.labelTempoLeitura}</b> · {minutos} {t.tempoLeitura}</span></div>
+      <div class="acao-compartilhar"><Compartilhar texto="Compartilhar esta opinião" titulo={`“${opiniao.titulo}” — ${livro.titulo}`} descricao={`${opiniao.pessoa === 'ele' ? 'Luiz' : 'Heloísa'} avaliou ${livro.titulo} com ${nota === null ? 'sem nota' : nota.toFixed(1).replace('.', ',')+'/5'}.`} image={`/compartilhar/opinioes/${livro.id}/${opiniao.pessoa}.png`} card={{tipo:'opiniao',titulo:opiniao.titulo,autor:livro.titulo,subtitulo:livro.autor,nome:opiniao.pessoa==='ele'?'Luiz Anselmo':'Heloísa Marques',nota:opiniao.nota,capa:livro.capa}} /></div>
+      <RecursosLeitura headings={headings} spoilers={opiniao.entry.data.spoilers} chave={`${livro.id}/${opiniao.pessoa}/${opiniao.dataPublicacao}`} />
+      <div class="texto" id="texto-ensaio"><Content /></div>
     </article>
     <Encerramento compacto titulo={outraOpiniao ? t.encTituloDois : t.encTituloIndividual} descricao={outraOpiniao ? t.encDescDois : t.encDescIndividual} principal={outraOpiniao ? { texto: t.encOutro, href: `/livros/${livro.id}/${outraPessoa}`, contexto: 'preservar' } : { texto: t.encVoltarLivro, href: `/livros/${livro.id}`, contexto: 'preservar' }} secundaria={outraOpiniao ? { texto: t.encVoltarLivro, href: `/livros/${livro.id}`, contexto: 'preservar' } : undefined} terciaria={{ texto: t.encSecao, href: '/estante', contexto: 'origem' }} />
   </main>
@@ -57,10 +62,10 @@ const outraOpiniao = opinioes.find(o => o.livroId === livro.id && o.pessoa === o
 </body>
 </html>
 <style>
-:global(*){box-sizing:border-box}:global(body){margin:0;background:#F5F0E8;color:#312E2B;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}:global(a){color:inherit;text-decoration:none}.container{width:min(1080px,calc(100% - 48px));margin:auto}header{border-bottom:1px solid #ded4c6}.topo{min-height:92px;display:flex;justify-content:space-between;align-items:center;gap:24px}.marca{display:flex;gap:8px;align-items:center;font:600 22px 'Playfair Display',serif;white-space:nowrap}.marca small{font-size:17px}.pontos{display:flex;gap:5px}.pontos i{display:block;width:10px;height:10px;background:#53675A;border-radius:50%}.pontos i+ i{background:#884C55}nav{display:flex;gap:25px;font-size:13px;font-weight:600}nav a:hover,.voltar a:hover{color:#884C55}.voltar{margin:40px 0;color:#884C55;font-weight:600;font-size:13px}.artigo{max-width:760px;margin:72px auto 95px}.rotulo{font-size:11px;color:#884C55;letter-spacing:2px;font-weight:700}.artigo h1{font:500 clamp(42px,6vw,70px)/1.2 'Playfair Display',serif;margin:18px 0 28px}.detalhes{display:flex;flex-wrap:wrap;gap:13px 24px;font-size:13px;color:#776F67;border-top:1px solid #ded4c6;border-bottom:1px solid #ded4c6;padding:22px 0}.detalhes b{color:#312E2B}.aviso{margin:48px 0 36px;background:#ede4d7;border-left:3px solid #884C55;padding:16px 20px;font-size:12px;line-height:1.6}.texto{font:18px/2 Georgia,serif;color:#443e37}.texto p{margin:0 0 27px}.texto h2{font:500 31px/1.35 'Playfair Display',serif;margin:54px 0 19px}.outra{text-align:center;background:#eae3d8;padding:60px 20px;margin:0 auto 80px;max-width:800px}.outra h2{font:500 37px 'Playfair Display',serif;margin:17px 0}.outra p:not(.rotulo){color:#776F67;font-size:14px;line-height:1.8}.outra a{display:inline-block;color:#884C55;font-size:13px;font-weight:700;margin-top:10px;border-bottom:1px solid currentColor;padding-bottom:6px}footer{background:#312E2B;color:#f5f0e8}.rodape{min-height:95px;display:flex;justify-content:space-between;align-items:center}.rodape>span{font:500 21px 'Playfair Display',serif}.rodape small{color:#cbbfb3;font-size:11px;letter-spacing:1px}.vinho{color:#cb8f96}@media(max-width:850px){.topo{flex-direction:column;padding:18px 0}nav{flex-wrap:wrap;justify-content:center;gap:15px}}@media(max-width:610px){.container{width:calc(100% - 32px)}.artigo{margin-top:55px}.texto{font-size:16px;line-height:1.9}.rodape{flex-direction:column;gap:10px;justify-content:center;padding:22px;text-align:center}}
+:global(*){box-sizing:border-box}:global(body){margin:0;background:#F5F0E8;color:#312E2B;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}:global(a){color:inherit;text-decoration:none}.container{width:min(1080px,calc(100% - 48px));margin:auto}header{border-bottom:1px solid #ded4c6}.topo{min-height:92px;display:flex;justify-content:space-between;align-items:center;gap:24px}.marca{display:flex;gap:8px;align-items:center;font:600 22px 'Playfair Display',serif;white-space:nowrap}.marca small{font-size:17px}.pontos{display:flex;gap:5px}.pontos i{display:block;width:10px;height:10px;background:#53675A;border-radius:50%}.pontos i+ i{background:#884C55}nav{display:flex;gap:25px;font-size:13px;font-weight:600}nav a:hover,.voltar a:hover{color:#884C55}.voltar{margin:40px 0;color:#884C55;font-weight:600;font-size:13px}.artigo{max-width:760px;margin:72px auto 95px}.rotulo{font-size:11px;color:#884C55;letter-spacing:2px;font-weight:700}.artigo h1{font:500 clamp(42px,6vw,70px)/1.2 'Playfair Display',serif;margin:18px 0 12px}.detalhes{display:flex;flex-wrap:wrap;gap:13px 24px;font-size:13px;color:#776F67;border-top:1px solid #ded4c6;border-bottom:1px solid #ded4c6;padding:22px 0}.detalhes b{color:#312E2B}.aviso{margin:48px 0 36px;background:#ede4d7;border-left:3px solid #884C55;padding:16px 20px;font-size:12px;line-height:1.6}.texto{font:18px/2 Georgia,serif;color:#443e37}.texto p{margin:0 0 27px}.texto h2{font:500 31px/1.35 'Playfair Display',serif;margin:54px 0 19px}.outra{text-align:center;background:#eae3d8;padding:60px 20px;margin:0 auto 80px;max-width:800px}.outra h2{font:500 37px 'Playfair Display',serif;margin:17px 0}.outra p:not(.rotulo){color:#776F67;font-size:14px;line-height:1.8}.outra a{display:inline-block;color:#884C55;font-size:13px;font-weight:700;margin-top:10px;border-bottom:1px solid currentColor;padding-bottom:6px}footer{background:#312E2B;color:#f5f0e8}.rodape{min-height:95px;display:flex;justify-content:space-between;align-items:center}.rodape>span{font:500 21px 'Playfair Display',serif}.rodape small{color:#cbbfb3;font-size:11px;letter-spacing:1px}.vinho{color:#cb8f96}@media(max-width:850px){.topo{flex-direction:column;padding:18px 0}nav{flex-wrap:wrap;justify-content:center;gap:15px}}@media(max-width:610px){.container{width:calc(100% - 32px)}.artigo{margin-top:55px}.texto{font-size:16px;line-height:1.9}.rodape{flex-direction:column;gap:10px;justify-content:center;padding:22px;text-align:center}}
 </style>
 
-<style>.assinatura{color:#776F67;font-size:14px;margin-top:15px}.assinatura a{color:#884C55;font-weight:700;text-decoration:underline;text-underline-offset:4px}</style>
+<style>.assinatura{color:#776F67;font-size:14px;margin:0 0 24px}.assinatura a{color:#884C55;font-weight:700;text-decoration:underline;text-underline-offset:4px}</style>
 
 <style>
   .acoes-opiniao{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:26px}
@@ -80,3 +85,50 @@ const outraOpiniao = opinioes.find(o => o.livroId === livro.id && o.pessoa === o
 </style>
 
 <style>.acao-compartilhar{margin:26px 0 35px}</style>
+
+<style>
+  .artigo .tempo-leitura{color:#776F67;white-space:normal}
+  main .artigo .texto{max-width:68ch;margin-inline:auto;font-size:18px;line-height:1.9;overflow-wrap:break-word}
+  .texto :global(p){margin:0 0 1.35em}
+  .texto :global(h2){font:500 31px/1.35 'Playfair Display',serif;margin:1.8em 0 .6em;scroll-margin-top:24px}
+  .texto :global(h3){font:500 24px/1.4 'Playfair Display',serif;margin:1.6em 0 .6em;scroll-margin-top:24px}
+  .texto :global(a){color:#884C55;text-decoration:underline;text-underline-offset:3px}
+  /* Ensaio: leitura confortável em telas estreitas, sem alterar o desktop. */
+  @media (max-width:700px) {
+    main.container .voltar { margin:24px 0 26px; }
+    main.container .artigo { margin:28px auto 48px; }
+    main.container .artigo h1 {
+      font-size:clamp(28px, 7.6vw, 34px);
+      line-height:1.2;
+      letter-spacing:-.025em;
+      margin:12px 0 10px;
+      hyphens:none;
+    }
+    main.container .artigo .assinatura { margin:0 0 20px; }
+    main.container .artigo .detalhes { display:grid; grid-template-columns:minmax(0,1fr); padding:15px 0; gap:8px; }
+    main.container .artigo .acao-compartilhar { margin:18px 0 24px; }
+    main.container .artigo .texto {
+      font-size:16px;
+      line-height:1.65;
+      hyphens:manual;
+      overflow-wrap:break-word;
+    }
+    main.container .artigo .texto :global(p) { margin:0 0 1.15em; }
+    main.container .artigo .texto :global(h2) {
+      font-size:23px;
+      line-height:1.3;
+      margin:1.45em 0 .55em;
+      hyphens:none;
+    }
+    main.container .artigo .texto :global(h3) {
+      font-size:19px;
+      line-height:1.35;
+      margin:1.4em 0 .5em;
+      hyphens:none;
+    }
+  }
+  @media (max-width:380px) {
+    main.container .artigo .texto { font-size:15.5px; }
+    main.container .artigo .texto :global(h2) { font-size:22px; }
+  }
+</style>

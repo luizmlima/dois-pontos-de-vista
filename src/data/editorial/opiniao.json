@@ -13,5 +13,13 @@
   "encDescIndividual": "Explore novamente a sinopse, a avaliação e os detalhes desta obra.",
   "encOutro": "Ler o outro ponto de vista",
   "encVoltarLivro": "Voltar à página do livro",
-  "encSecao": "Voltar à seção anterior"
+  "encSecao": "Voltar à seção anterior",
+  "labelPublicacao": "Publicação",
+  "tempoLeitura": "min",
+  "indice": "Neste ensaio",
+  "avisoSpoilers": "Este ensaio contém spoilers, incluindo acontecimentos do final do livro.",
+  "retomar": "Retomar leitura",
+  "recomecar": "Ler desde o início",
+  "progresso": "Progresso da leitura",
+  "labelTempoLeitura": "Tempo de leitura"
 }

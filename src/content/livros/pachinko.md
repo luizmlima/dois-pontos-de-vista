@@ -3,11 +3,10 @@ titulo: Pachinko
 autor: Min Jin Lee
 genero: Romance histórico
 ano: 2017
-sinopse: A trajetória de uma família coreana atravessa gerações, acompanhando mudanças políticas, migrações e o desafio de construir uma vida
-  no Japão. Entre perdas, trabalho e vínculos familiares, o romance aborda identidade, pertencimento e preconceito.
+sinopse: "A história de uma família coreana acompanha várias gerações, atravessando a colonização japonesa, a migração e as dificuldades de construir uma vida longe do lugar de origem. Entre perdas, escolhas e laços familiares, o romance explora identidade, discriminação e pertencimento."
 cor: '#53675A'
 iniciais: P
-capa: "/imagens/livros/pachinko.jpg"
+capa: "/imagens/livros/pachinko-capa.webp"
 planejadoEle: true
 planejadoEla: false
 publicado: true

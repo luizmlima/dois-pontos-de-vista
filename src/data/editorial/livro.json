@@ -17,5 +17,9 @@
   "encTitulo": "Outras histórias nos esperam.",
   "encPrincipal": "Explorar toda a estante",
   "encSecundario": "Voltar à seção anterior",
-  "encTerciario": "Ver Leituras a Dois"
+  "encTerciario": "Ver Leituras a Dois",
+  "leituraPlanejada": "Leitura planejada",
+  "tituloSemOpiniao": "Ainda não publicamos uma opinião.",
+  "descricaoSemOpiniao": "Quando concluirmos esta leitura, nossa opinião estará disponível aqui.",
+  "voltarFuturas": "Voltar às Próximas Leituras"
 }

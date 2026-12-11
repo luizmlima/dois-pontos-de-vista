@@ -3,10 +3,10 @@ titulo: O Último Dia de um Condenado
 autor: Victor Hugo
 genero: Novela
 ano: 1829
-sinopse: À espera da execução, um homem condenado à morte registra seus pensamentos, lembranças e temores. Ao acompanhar sua angústia, a narrativa
-  questiona a pena capital e o modo como a sociedade lida com aqueles que decidiu punir.
+sinopse: "Um homem condenado à morte registra os pensamentos que o acompanham enquanto espera pela execução. Sem se concentrar no crime cometido, Victor Hugo apresenta a angústia da espera e provoca uma reflexão sobre a pena de morte e a condição humana."
 cor: '#53675A'
 iniciais: ÚDU
+capa: "/imagens/livros/o-ultimo-dia-de-um-condenado-capa.webp"
 planejadoEle: true
 planejadoEla: false
 publicado: true

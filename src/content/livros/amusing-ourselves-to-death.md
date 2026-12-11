@@ -3,8 +3,7 @@ titulo: Amusing Ourselves to Death
 autor: Neil Postman
 genero: Ensaio e crítica da mídia
 ano: 1985
-sinopse: Neil Postman investiga como a televisão e a lógica do entretenimento transformam a política, a educação e o debate público. O livro questiona
-  o que acontece com uma sociedade quando temas complexos precisam competir constantemente pela atenção.
+sinopse: "Neil Postman analisa como a televisão transformou o debate público ao submeter política, educação, religião e informação às exigências do entretenimento. O ensaio questiona o que acontece quando uma sociedade passa a esperar que até os assuntos mais sérios sejam apresentados como diversão."
 cor: '#53675A'
 iniciais: AOT
 capa: "/imagens/livros/amusing-ourselves-to-death.jpg"

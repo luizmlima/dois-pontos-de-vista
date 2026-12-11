@@ -9,7 +9,7 @@ export type Livro = {
   planejadoEle: boolean; planejadoEla: boolean;
 };
 export type Opiniao = {
-  livroId: string; pessoa: Pessoa; titulo: string; data: string;
+  livroId: string; pessoa: Pessoa; titulo: string; data: string; temDataLeitura: boolean;
   dataPublicacao: string; resumo: string; nota: number | null;
   demonstrativo: boolean; entry: CollectionEntry<'opinioes'>;
 };
@@ -26,7 +26,8 @@ for (const o of opinioesFonte) {
 }
 export const opinioes: Opiniao[] = opinioesFonte.map(o => ({
   livroId: o.data.livro, pessoa: o.data.pessoa, titulo: o.data.titulo,
-  data: new Date(o.data.dataLeitura+'T12:00:00').toLocaleDateString('pt-BR', {day:'2-digit', month:'short', year:'numeric'}),
+  temDataLeitura: Boolean(o.data.dataLeitura),
+  data: new Date((o.data.dataLeitura ?? o.data.dataPublicacao)+'T12:00:00').toLocaleDateString('pt-BR', {day:'2-digit', month:'short', year:'numeric'}),
   dataPublicacao: o.data.dataPublicacao, resumo: o.data.resumo,
   nota: o.data.nota ?? null, demonstrativo: o.data.demonstrativo, entry: o
 }));

@@ -1,15 +1,15 @@
 ---
-/** Metadados para todas as páginas; imagens sociais apenas para livros e opiniões. */
 interface Props {
   title: string;
   description: string;
   image?: string;
   type?: 'website' | 'article';
 }
-const {title, description, image, type='website'} = Astro.props;
+
+const { title, description, image = '/compartilhar/site.png', type = 'website' } = Astro.props;
 const site = Astro.site ?? new URL('https://dois-pontos-de-vista.pages.dev');
-const canonical = new URL(Astro.url.pathname,site).href;
-const imageUrl = image ? new URL(image, site).href : undefined;
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
 ---
 <link rel="canonical" href={canonical} />
 <meta property="og:site_name" content="Dois Pontos de Vista" />
@@ -18,15 +18,11 @@ const imageUrl = image ? new URL(image, site).href : undefined;
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-{imageUrl && (
-  <>
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-  </>
-)}
-<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+<meta name="twitter:image" content={imageUrl} />

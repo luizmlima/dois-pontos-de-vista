@@ -3,12 +3,12 @@ titulo: O Retrato de Dorian Gray
 autor: Oscar Wilde
 genero: Romance gótico
 ano: 1891
-sinopse: Um jovem fascinado pela beleza e pela juventude vê sua vida mudar após conhecer ideias que o estimulam a buscar o prazer sem limites.
-  Enquanto sua aparência parece desafiar o tempo, um retrato passa a guardar os sinais de suas escolhas.
+sinopse: "Dorian Gray é um jovem de extraordinária beleza que se deixa influenciar por ideias sobre prazer e juventude. À medida que suas escolhas se tornam mais sombrias, um retrato passa a revelar aquilo que sua aparência parece esconder."
 cor: '#53675A'
 iniciais: RDG
 planejadoEle: true
 planejadoEla: false
 publicado: true
 demonstrativo: false
+capa: "/imagens/livros/o-retrato-de-dorian-gray-capa.webp"
 ---

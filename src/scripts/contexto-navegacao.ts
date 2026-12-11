@@ -6,12 +6,11 @@ const destinos: Record<string, {href:string, label:string}> = {
   'proximas-leituras': {href:'/proximas-leituras',label:'← Voltar às Próximas Leituras'},
   'inicio': {href:'/',label:'← Voltar ao Início'},
 };
-const destino = origem && destinos[origem] ? destinos[origem] : destinos.estante;
+const destino = origem && Object.hasOwn(destinos, origem) ? destinos[origem] : null;
 for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-voltar-origem]')) {
-  a.href = destino.href;
-  a.textContent = destino.label;
+  if (destino) { a.href = destino.href; a.textContent = destino.label; }
 }
-if (origem && destinos[origem]) {
+if (origem && Object.hasOwn(destinos, origem)) {
   for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-preservar-origem]')) {
     const u = new URL(a.href, window.location.origin);
     if (u.origin === window.location.origin) {
