@@ -34,7 +34,7 @@ import { ultimasLeituras as leituras } from '../data/livros';
           <h1>{t.heroTitulo1}<br /><em>{t.heroTitulo2}</em></h1>
           <p class="hero-descricao">{t.heroDescricao}</p>
           <a href="/estante" class="botao">{t.heroBotao} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
-          <div style="margin-top:16px"><Compartilhar texto="Compartilhar o site" titulo={g.tituloSite} descricao={t.descricaoMeta} image="/compartilhar/site.png" card={{tipo:'site',titulo:g.tituloSite,autor:'Ensaios literários',subtitulo:'Livros, opiniões e leituras a dois'}} /></div>
+          <div class="hero-compartilhar"><Compartilhar texto="Compartilhar o site" titulo={g.tituloSite} descricao={t.descricaoMeta} image="/compartilhar/site.png" card={{tipo:'site',titulo:g.tituloSite,autor:'Ensaios literários',subtitulo:'Livros, opiniões e leituras a dois'}} /></div>
         </div>
         <div class="hero-arte" aria-label={g.ariaIlustracaoLogo} role="img">
           <img class="livro-hero" src="/imagens/logo-dois-pontos-de-vista.png" alt={g.altIlustracaoLogo} width="885" height="508" />

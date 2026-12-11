@@ -23,15 +23,18 @@ const url = new URL(Astro.url.pathname, site).href;
   <span class="compartilhar-msg" role="status" aria-live="polite"></span>
 </div>
 <style>
-  .compartilhar-wrap{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:100%}
-  .compartilhar-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;min-height:44px;background:transparent;border:1px solid #bfa8a1;border-radius:6px;font:700 12px 'DM Sans',sans-serif;color:#884C55;cursor:pointer;transition:background .2s ease}
+  .compartilhar-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:100%;text-align:center;vertical-align:top}
+  .compartilhar-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;min-height:44px;max-width:100%;box-sizing:border-box;background:transparent;border:1px solid #bfa8a1;border-radius:6px;font:700 12px/1.4 'DM Sans',sans-serif;color:#884C55;cursor:pointer;transition:background .2s ease;text-align:center;white-space:normal}
+  .compartilhar-btn svg{flex:none}
   .compartilhar-btn:hover{background:#efe2db}
-  .cards-instagram{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center}
-  .cards-instagram button{display:inline-flex;min-height:44px;align-items:center;color:#884C55;font:600 12px/1.4 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+  .cards-instagram{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 14px;min-width:0;max-width:100%;width:100%}
+  .cards-instagram button{display:inline-flex;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;align-items:center;color:#77636a;font:500 11px/1.35 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0 2px;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere}
+  .cards-instagram button:hover{color:#884C55}
   .cards-instagram button:disabled{opacity:.55;cursor:wait}
-  .compartilhar-msg{font:500 12px/1.5 'DM Sans',sans-serif;color:#53675A}
+  .compartilhar-msg{font:500 12px/1.5 'DM Sans',sans-serif;color:#53675A;max-width:100%;overflow-wrap:anywhere;text-align:center}
   .compartilhar-msg:empty{display:none}
   .compartilhar-btn:focus-visible,.cards-instagram button:focus-visible{outline:2px solid #884C55;outline-offset:3px}
+  @media(max-width:850px){.compartilhar-wrap{display:flex;width:100%}}
 </style>
 <script>
   document.querySelectorAll<HTMLElement>('[data-share-root]').forEach(root => {

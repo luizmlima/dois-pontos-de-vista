@@ -337,3 +337,18 @@ main .capa > .capa-imagem{position:absolute;inset:12% 10%;width:80%;height:76%;o
   main .cabeca-livro .cards-instagram{justify-content:center}
   main .encerramento-padrao .botao-padrao{max-width:100%;white-space:normal;text-align:center}
 }
+
+/* Home: ações de compartilhamento alinhadas ao mesmo eixo do CTA. */
+main .hero-compartilhar{margin-top:16px;min-width:0;max-width:100%}
+@media(max-width:850px){
+  main .hero-compartilhar{display:flex;justify-content:center;width:100%;margin-inline:auto;text-align:center}
+
+}
+@media(max-width:700px){
+  main .hero{padding-top:26px;padding-bottom:34px}
+  main .hero-compartilhar{margin-top:12px}
+  main .hero .sobretitulo{margin-bottom:18px}
+}
+@media(max-width:380px){
+  main .hero{padding-top:22px;padding-bottom:28px}
+}
