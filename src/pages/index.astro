@@ -33,7 +33,7 @@ import { ultimasLeituras as leituras } from '../data/livros';
           <p class="sobretitulo"><span class="ponto verde"></span> {t.heroRotulo} <span class="ponto vinho"></span></p>
           <h1>{t.heroTitulo1}<br /><em>{t.heroTitulo2}</em></h1>
           <p class="hero-descricao">{t.heroDescricao}</p>
-          <a href="/estante" class="botao">{t.heroBotao} <span aria-hidden="true">↗</span></a>
+          <a href="/estante" class="botao">{t.heroBotao} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
           <div style="margin-top:16px"><Compartilhar texto="Compartilhar o site" titulo={g.tituloSite} descricao={t.descricaoMeta} image="/compartilhar/site.png" card={{tipo:'site',titulo:g.tituloSite,autor:'Ensaios literários',subtitulo:'Livros, opiniões e leituras a dois'}} /></div>
         </div>
         <div class="hero-arte" aria-label={g.ariaIlustracaoLogo} role="img">
@@ -45,16 +45,16 @@ import { ultimasLeituras as leituras } from '../data/livros';
         <div class="container">
           <div class="secao-cabecalho">
             <div><p class="sobretitulo">{t.bibliotecaRotulo}</p><h2>{t.bibliotecaTitulo}<span class="cursor-titulo" aria-hidden="true"></span></h2></div>
-            <a class="link-discreto" href="/estante">{t.verEstante} ↗</a>
+            <a class="link-discreto" href="/estante">{t.verEstante} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
           </div>
           {leituras.length === 0 && <div class="leitura-vazia" role="status">
             <p>{t.semLivros}</p>
-            <a href="/estante">{t.semLivrosBotao} ↗</a>
+            <a href="/estante">{t.semLivrosBotao} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
           </div>}
           <div class="carrossel-controles" aria-label={g.ariaControlsCarrossel}>
-            <button type="button" class="carrossel-seta" data-direcao="anterior" aria-label={t.leituraAnterior} disabled>←</button>
+            <button type="button" class="carrossel-seta" data-direcao="anterior" aria-label={t.leituraAnterior} disabled><svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3m4-4L3 8l4 4"/></svg> </button>
             <span class="carrossel-contador" id="carrossel-contador" aria-live="polite">{leituras.length ? `1 de ${leituras.length}` : t.semLeitura}</span>
-            <button type="button" class="carrossel-seta" data-direcao="proxima" aria-label={t.proximaLeitura}>→</button>
+            <button type="button" class="carrossel-seta" data-direcao="proxima" aria-label={t.proximaLeitura}><svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></button>
           </div>
           <div class="carrossel-bolinhas" id="carrossel-bolinhas" role="group" aria-label={g.ariaPaginasCarrossel}></div>
           <div class="grade-livros" id="carrossel-leituras" tabindex="0" role="region" aria-roledescription="carrossel" aria-label={g.ariaCarrossel}>
@@ -98,7 +98,7 @@ import { ultimasLeituras as leituras } from '../data/livros';
             <p class="sobretitulo">{t.duplaRotulo}</p>
             <h2>{t.duplaTitulo1}<br /><em>{t.duplaTitulo2}</em></h2>
             <p>{t.duplaDescricao}</p>
-            <a class="botao botao-leituras" href="/leituras-a-dois">{t.duplaBotao} <span aria-hidden="true">↗</span></a>
+            <a class="botao botao-leituras" href="/leituras-a-dois">{t.duplaBotao} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
           </div>
         </div>
       </section>
@@ -110,7 +110,7 @@ import { ultimasLeituras as leituras } from '../data/livros';
             <h2>{t.sobreTitulo1} <em>{t.sobreTitulo2}</em><span class="cursor-titulo" aria-hidden="true"></span></h2>
             <p>{t.sobreTexto1}</p>
             <p>{t.sobreTexto2}</p>
-            <a class="botao botao-sobre" href="/sobre">{t.sobreBotao} <span aria-hidden="true">↗</span></a>
+            <a class="botao botao-sobre" href="/sobre">{t.sobreBotao} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
           </div>
           <div class="perfis">
             <a href="/autores/luiz-anselmo" class="perfil perfil-verde"><img class="foto-perfil" src="/imagens/luiz-anselmo.jpg" alt="Luiz Anselmo"/><strong>{luiz.nome}</strong><small>{t.perfilLuizDesc}</small></a>

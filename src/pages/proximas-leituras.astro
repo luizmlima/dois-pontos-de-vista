@@ -54,7 +54,7 @@ import g from '../data/editorial/geral.json';
               <p class="selo"><span class="ponto-verde">●</span> {livro.interesses.includes('ele') ? t.filtroEle : ''}{livro.interesses.length === 2 ? ' · ' : ''}{livro.interesses.includes('ela') ? t.filtroEla : ''}</p>
               <h2>{livro.titulo}</h2><p class="autor">{livro.autor}</p>
               <p class="descricao-plano">{livro.interesses.length === 2 ? t.ambosQueremLer : livro.interesses[0] === 'ele' ? t.luizQuerLer : t.heloisaQuerLer}</p>
-              <a class="link-livro" href={`/livros/${livro.id}?origem=proximas-leituras`} aria-label={`${g.ariaVerLivro} ${livro.titulo}`}>{livro.leitores.length > 0 ? t.verLivro : t.verLivroPlanejado ?? 'Ver livro'} ↗</a>
+              <a class="link-livro" href={`/livros/${livro.id}?origem=proximas-leituras`} aria-label={`${g.ariaVerLivro} ${livro.titulo}`}>{livro.leitores.length > 0 ? t.verLivro : t.verLivroPlanejado ?? 'Ver livro'} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
             </div>
           </article>
         ))}

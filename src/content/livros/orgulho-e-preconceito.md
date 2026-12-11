@@ -8,7 +8,7 @@ cor: '#53675A'
 iniciais: OEP
 capa: "/imagens/livros/orgulho-e-preconceito-capa.webp"
 planejadoEle: true
-planejadoEla: false
+planejadoEla: true
 publicado: true
 demonstrativo: false
 ---

@@ -322,3 +322,18 @@ main .capa > .capa-imagem{position:absolute;inset:12% 10%;width:80%;height:76%;o
   }
 }
 /* DPV DESKTOP SCALE END */
+
+/* Acabamento responsivo e setas vetoriais, sem emojis dependentes da fonte. */
+.seta-dpv{display:inline-block;width:1em;height:1em;vertical-align:-.13em;flex:none;max-width:none;overflow:visible}
+.carrossel-seta .seta-dpv{width:18px;height:18px;vertical-align:middle}
+@media(max-width:700px){
+  main :is(.cabeca-secao,.futuras-topo,.secao-cabecalho){min-width:0;flex-wrap:wrap}
+  main :is(.cabeca-secao,.futuras-topo)>div{min-width:0;max-width:100%}
+  main :is(.filtros,.ferramentas,.busca,.ordenacao){min-width:0;max-width:100%}
+  main .filtros .filtro{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  main .futuro-livro :is(h3,a),main .cartao .dados h2{overflow-wrap:anywhere;hyphens:none}
+  main .futuro-livro{min-width:0}
+  main .navega-voltar a{gap:5px;max-width:100%}
+  main .cabeca-livro .cards-instagram{justify-content:center}
+  main .encerramento-padrao .botao-padrao{max-width:100%;white-space:normal;text-align:center}
+}

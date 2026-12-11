@@ -22,10 +22,10 @@ const contexto = (acao: Acao) => ({
     <h2>{titulo}</h2>
     {descricao && <p class="descricao-padrao">{descricao}</p>}
     <div class="acoes-padrao">
-      <a class="botao-padrao principal" href={principal.href} {...contexto(principal)}>{principal.texto}<span aria-hidden="true">↗</span></a>
-      {secundaria && <a class="botao-padrao secundario" href={secundaria.href} {...contexto(secundaria)}>{secundaria.texto}<span aria-hidden="true">←</span></a>}
+      <a class="botao-padrao principal" href={principal.href} {...contexto(principal)}>{principal.texto}<svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      {secundaria && <a class="botao-padrao secundario" href={secundaria.href} {...contexto(secundaria)}>{secundaria.texto}<svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3m4-4L3 8l4 4"/></svg></a>}
     </div>
-    {terciaria && <a class="link-terciario" href={terciaria.href} {...contexto(terciaria)}>{terciaria.texto} <span aria-hidden="true">↗</span></a>}
+    {terciaria && <a class="link-terciario" href={terciaria.href} {...contexto(terciaria)}>{terciaria.texto} <svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>}
   </div>
 </section>
 <style>

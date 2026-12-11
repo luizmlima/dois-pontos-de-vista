@@ -45,7 +45,7 @@ const outraOpiniao = opinioes.find(o => o.livroId === livro.id && o.pessoa === o
 <body>
   <Header />
   <main id="conteudo-principal" class="container">
-    <div class="voltar"><a data-preservar-origem href={`/livros/${livro.id}`}>← {t.voltarLivro} {livro.titulo}</a></div>
+    <div class="voltar"><a data-preservar-origem href={`/livros/${livro.id}`}><svg class="seta-dpv" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3m4-4L3 8l4 4"/></svg>  {t.voltarLivro} {livro.titulo}</a></div>
     <article class="artigo">
       <p class="rotulo">{opiniao.pessoa === 'ele' ? t.rotuloEle : t.rotuloEla}</p>
       <h1>{opiniao.titulo}</h1>
