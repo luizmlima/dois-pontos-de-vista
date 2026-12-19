@@ -352,3 +352,73 @@ main .hero-compartilhar{margin-top:16px;min-width:0;max-width:100%}
 @media(max-width:380px){
   main .hero{padding-top:22px;padding-bottom:28px}
 }
+
+/* DPV DESKTOP POLISH 2026-12 START */
+/* Somente telas de desktop com ponteiro preciso. Mantem a escala existente. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* Inicio: conserva as duas colunas e reduz o espaco vertical excedente. */
+  main#conteudo-principal > .hero.container {
+    min-height: 0;
+    padding-block: 56px 60px;
+    gap: clamp(32px, 4vw, 55px);
+    align-items: center;
+  }
+  main#conteudo-principal > .hero .hero-texto > .botao {
+    margin-inline: 0;
+  }
+  main#conteudo-principal > .hero .hero-compartilhar {
+    margin: 14px 0 0;
+    display: flex;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  /* Compartilhamento secundario no mesmo eixo do conteudo: inicio, livro e opiniao. */
+  main#conteudo-principal :is(.hero-compartilhar, .acao-compartilhar) [data-share-root] {
+    align-items: flex-start;
+    text-align: left;
+  }
+  main#conteudo-principal :is(.hero-compartilhar, .acao-compartilhar) [data-share-root] .cards-instagram {
+    justify-content: flex-start;
+    width: auto;
+    column-gap: 16px;
+  }
+  main#conteudo-principal :is(.hero-compartilhar, .acao-compartilhar) [data-share-root] .cards-instagram button {
+    padding-inline: 0;
+  }
+  main#conteudo-principal :is(.hero-compartilhar, .acao-compartilhar) [data-share-root] .compartilhar-msg {
+    text-align: left;
+  }
+  /* Ensaio: titulo, metadados, indice e texto sobre o mesmo eixo editorial. */
+  main#conteudo-principal > article.artigo:has(> #texto-ensaio) {
+    width: 100%;
+    max-width: 820px;
+    margin: 44px auto 72px;
+    hyphens: manual;
+  }
+  main#conteudo-principal > article.artigo > #texto-ensaio {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    font-size: 19px;
+    line-height: 1.8;
+    text-align: left;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  main#conteudo-principal > article.artigo > #texto-ensaio p {
+    margin-block: 0 1.2em;
+  }
+  main#conteudo-principal > article.artigo > #texto-ensaio h2 {
+    margin-block: 1.55em .65em;
+  }
+  main#conteudo-principal > article.artigo > #texto-ensaio h3 {
+    margin-block: 1.4em .6em;
+  }
+  main#conteudo-principal > article.artigo > #texto-ensaio :is(pre, table) {
+    max-width: 100%;
+  }
+  main#conteudo-principal > article.artigo > #texto-ensaio pre {
+    overflow-x: auto;
+  }
+}
+/* DPV DESKTOP POLISH 2026-12 END */
